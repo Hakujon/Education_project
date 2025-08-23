@@ -1,7 +1,7 @@
 from sqlalchemy.orm import declared_attr, Mapped, mapped_column, relationship
 from sqlalchemy import ForeignKey
-from database import Base
-from database import int_pk, str_uniq, created_at, updated_at
+from app.database import Base
+from app.database import int_pk, str_uniq, created_at, updated_at
 
 
 class Currency(Base):
@@ -14,6 +14,7 @@ class Currency(Base):
 
 
 class Rate(Base):
+    id: Mapped[int_pk]
     currency_1_id: Mapped[int] = mapped_column(
         ForeignKey("currencies.id")
     )
